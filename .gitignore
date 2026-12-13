@@ -1,0 +1,16 @@
+**/build/
+**/dist/
+*.spec
+*.tmp
+*.json*
+*.log
+*.zip
+*.exe
+*.py[cod]
+__pycache__/
+.venv/
+.env*
+.pytest_cache/
+.vscode/
+.DS_Store
+Thumbs.db

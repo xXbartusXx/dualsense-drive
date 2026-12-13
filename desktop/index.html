@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DualSense Drive</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+ <div class="brand"><img src="icon.svg" alt="">DualSense&nbsp;<span>Drive</span></div>
+ <div class="devices">
+  <button id="pad" class="device" title="Połączenie z padem"><i data-i="pad"></i><b>DualSense</b><em></em><span id="padstate">Szukam…</span></button>
+  <div id="power"><i data-i="battery"></i><span></span></div>
+  <button class="square" id="settings" title="Ustawienia" aria-label="Ustawienia"><i data-i="settings"></i></button>
+ </div>
+</header>
+<main>
+ <section class="view">
+  <div class="row heading">
+   <h2><i data-i="camera"></i>Biurko</h2>
+   <div class="quality"><button id="crop">Kadr</button><select id="source" aria-label="Źródło obrazu"><option value="3">Iriun Webcam</option><option value="0">Kinect · niska</option><option value="1">Kinect · średnia</option><option value="2">Kinect · wysoka</option></select></div>
+  </div>
+  <div class="screen" id="screen">
+   <div id="picture">
+    <img id="stream" alt="" draggable="false">
+    <div id="grid"></div>
+    <svg id="map"></svg>
+   </div>
+   <div class="shade"></div>
+   <div class="message"><i data-i="camera"></i><b id="message">Łączę z Iriun…</b><button id="retry">Spróbuj ponownie</button></div>
+   <div class="osd top"><div class="tag"><em></em><b id="live">ŁĄCZENIE</b></div><div id="meta"></div></div>
+   <div class="osd bottom">
+     <button id="pause" title="Wyłącz kamerę"><i data-i="pause"></i></button>
+     <button id="lines" title="Siatka"><i data-i="grid"></i></button>
+     <button id="mirror" title="Odbij obraz w poziomie"><i data-i="mirror"></i></button>
+     <button id="rotate" title="Obróć obraz o 180°" aria-label="Obróć obraz o 180°" aria-pressed="false"><i data-i="rotate"></i></button>
+     <button id="expand" title="Powiększ podgląd"><i data-i="expand"></i></button>
+   </div>
+   <div id="notice"></div>
+   <div id="imu" title="Drgania RMS z akcelerometru i prędkość obrotu z żyroskopu"></div>
+  </div>
+  <div id="parking">
+   <div class="row parkbar">
+    <button id="zone">Granica</button><button id="dock">Dok</button>
+    <button id="home">⌂ HOME</button><button id="auto">Auto · 10 s</button>
+    <button id="repeat" aria-pressed="false" title="Działa też w tle. Po odłożeniu wraca do doku. Gdy utknie, ponawia próbę po sprawdzeniu położenia. Kliknij ponownie, żeby wyłączyć.">Do skutku</button>
+   </div>
+   <div class="row statusbar"><span id="parkstate">Czekam na obraz</span><button id="confirmMap" hidden>Potwierdź kadr</button><button id="restartZone" hidden>Od nowa</button><button id="undo" title="Cofnij ostatnią zmianę (Ctrl+Z)" hidden>Cofnij</button><button id="finish" hidden>Zamknij obrys</button><button id="cancel" hidden>Anuluj</button></div>
+  </div>
+ </section>
+ <section class="controls">
+  <div class="row heading">
+   <h2><i data-i="joystick"></i>Sterowanie</h2>
+   <div class="keys" title="W do przodu, A i D skręcają. S cofa przez Bluetooth. Działają też strzałki."><kbd>W</kbd><kbd>A</kbd><kbd id="reverseKey" hidden>S</kbd><kbd>D</kbd></div>
+  </div>
+  <div class="center">
+   <div id="stick" role="application" aria-label="Gałka kierunku. W górę jazda, na boki skręt, w dół cofanie przez Bluetooth. Możesz też użyć WASD.">
+    <div class="ticks"></div><div class="ring"></div>
+    <div id="arc"></div>
+    <div class="arrow up"></div><div class="arrow left"></div><div class="arrow right"></div>
+    <div class="socket"></div><div id="knob"><div><span></span></div></div>
+    <span id="motion">POSTÓJ</span>
+   </div>
+  </div>
+  <div class="lower">
+   <div class="row rhythm"><label for="pulse">Rytm</label><select id="pulse" title="Klasyczny używa drugiego trybu wibracji DualSense. Próba zmienia rytm co 1,65 s podczas jazdy. Enter wybiera ostatni rytm."><option value="40">Klasyczny · stały</option><option value="42">Klasyczny · rozruch</option><option value="41">Klasyczny · krok</option><option value="99">Próba rytmów</option><option value="20">Naprzemiennie · 4 Hz</option><option value="21">Dłuższy lewy</option><option value="6">Puls · 6 Hz</option><option value="22">Dłuższy prawy</option><option value="10">Puls · 10 Hz</option><option value="23">Naprzemiennie · 8 Hz</option><option value="0">Standard · stały</option><option value="3">Puls · 3 Hz</option></select></div>
+   <div class="row frequency" hidden><label for="frequency">Częstotliwość</label><input id="frequency" type="range" min="40" max="120" step="1" value="62"><output id="hz" for="frequency">62 Hz</output></div>
+   <div class="row speed"><label for="speed">Moc wibracji</label><strong><span id="value">100</span><small>%</small></strong></div>
+   <input id="speed" type="range" min="0" max="100" step="1" value="100" title="Limit mocy wibracji">
+   <div class="presets"><button data-speed="30">Wolno</button><button data-speed="65">Normalnie</button><button data-speed="100" class="selected">Szybko</button><button id="fast" hidden title="Szybki start na wprost z korektą toru i doborem rytmu.">Fast</button></div>
+   <div class="row meters">
+    <div><label>Lewy <b id="Lval">0%</b></label><div class="meter"><div id="L"></div></div></div>
+    <div><label>Prawy <b id="Rval">0%</b></label><div class="meter"><div id="R"></div></div></div>
+   </div>
+   <button id="stop"><i data-i="stop"></i>STOP<kbd>Spacja</kbd></button>
+  </div>
+ </section>
+</main>
+<footer><span><i data-i="info"></i>Puść, aby zatrzymać. Uważaj na krawędzie.</span><button id="mode">Przytrzymaj W, żeby porównać rytmy</button></footer>
+<dialog id="dialog">
+ <div class="row"><h2>Ustawienia jazdy</h2><button class="square" id="close" title="Zamknij"><i data-i="close"></i></button></div>
+ <p id="connection"></p>
+ <fieldset id="signals">
+  <legend>Sygnały DualSense · Bluetooth</legend>
+  <label class="row"><b>Kierunkowskazy LED</b><input type="checkbox" id="indicators"></label>
+  <p>Światło przesuwa się przez pięć diod w stronę skrętu. Test pokazuje kolejno skręt w lewo i w prawo.</p>
+  <label class="row"><b>Dźwięk cofania w padzie</b><input type="checkbox" id="reverseSound"></label>
+  <div class="row"><button id="signalTest">Test bez jazdy</button><span id="signalStatus" role="status"></span></div>
+ </fieldset>
+ <p>W trybie „Próba rytmów” przytrzymaj W. Co 1,65 s zmieni się rytm impulsów. Gdy pad ruszy, puść W i zatwierdź ostatni rytm klawiszem Enter lub kliknij jego nazwę na dole.</p>
+ <label class="row" for="bias"><b>Korekta toru jazdy</b><span id="balance">0%</span></label>
+ <input id="bias" type="range" min="-50" max="50" value="0" step="1">
+ <label class="row"><b>Zamień skręt w lewo i w prawo</b><input type="checkbox" id="swap"></label>
+ <label class="row"><b>Automatyczny dobór skrętu BT</b><input type="checkbox" id="turnHz" checked></label>
+ <label class="row"><b>Koryguj obrót przy jeździe prosto</b><input type="checkbox" id="assist" checked></label>
+ <label class="row"><b>Parkuj tyłem z obrotem przed dokiem</b><input type="checkbox" id="reverseDock"></label>
+ <p>HOME, Auto i „Do skutku” prowadzą pada wzdłuż białej przerywanej linii. Białe punkty pokazują zakręty. Zaznacz wcięcia wokół przeszkód przez „Zmień granicę”. Włącz parkowanie tyłem, jeśli zależy Ci też na końcowym kierunku przodu.</p>
+ <p>Kamera i żyroskop mierzą obrót od początku jazdy prosto. Przy odczycie 3° panel wyłącza napęd. Puść i ponownie przytrzymaj W, aby ruszyć.</p>
+ <p>Przesuń gałkę w dół lub przytrzymaj S albo ↓, żeby cofać przez Bluetooth. Puść, żeby zatrzymać. Po 5 s ponów ruch. Fast wcześniej sprawdza prędkość i szuka szybszego rytmu jazdy na wprost. Skuteczność zależy od blatu. Spacja zatrzymuje napęd.</p>
+ <p>HOME rusza od razu, Auto po 10 s bezruchu. „Do skutku” działa także po zminimalizowaniu okna. Czeka na odłożenie pada. Po utknięciu ponawia próbę bez odliczania, gdy potwierdzi stabilne położenie. Przy niewielkim przekroczeniu linii próbuje wrócić na zaznaczony obszar. Do wyłączenia użyj STOP w panelu.</p>
+ <p>Rozpoznanie chwytu jest przybliżone. Program nie wykrywa przeszkód ani fizycznej krawędzi. Zostaw zapas i nadzoruj jazdę.</p>
+ <div class="row"><button id="reset">Przywróć domyślne</button><button id="done">Gotowe</button></div>
+</dialog>
+<dialog id="cropDialog"><h2>Kadr Iriun</h2><p>Zakres obrazu w procentach. Po zmianie sprawdź położenie mapy.</p>
+ <div id="cropFields"></div><div class="row"><button id="cropDefault">Biurko</button><button id="cropClose">Anuluj</button><button id="cropApply">Zastosuj</button></div>
+</dialog>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="parking.js"></script>
+<script src="app.js"></script>
+</body></html>
+
+

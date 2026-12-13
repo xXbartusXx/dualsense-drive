@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DualSense Drive · Symulator</title>
+<link rel="icon" href="icon.svg">
+<meta name="description" content="Poprowadź wirtualny kontroler po biurku i przetestuj automatyczne parkowanie w DualSense Drive.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+<body>
+<header>
+ <div class="brand"><img src="icon.svg" alt="">DualSense&nbsp;<span>Drive</span></div>
+ <div class="devices">
+  <button id="films">▶ Filmy</button>
+  <a href="https://github.com/xXbartusXx/dualsense-drive">GitHub ↗</a>
+  <a class="download" href="https://github.com/xXbartusXx/dualsense-drive/releases/latest/download/DualSense-Drive-Windows-x64.zip">↓ Windows <span> x64</span></a>
+  <button class="square" id="settings" title="Instrukcja i ustawienia" aria-label="Instrukcja i ustawienia"><i data-i="settings"></i></button>
+ </div>
+</header>
+<main>
+ <section class="view">
+  <div class="row heading">
+   <h2><i data-i="pad"></i>Wirtualne biurko</h2>
+   <div class="quality"><select id="layout" aria-label="Wybór trasy"><option>Tunel L</option><option>Otwarty blat</option><option>Tunel U</option></select><button id="restart" title="Od początku" aria-label="Od początku">↺</button></div>
+  </div>
+  <div class="screen" id="screen">
+   <div id="picture">
+    <div id="mat"></div>
+    <video id="camera" hidden autoplay playsinline muted></video>
+    <div id="target"></div>
+    <div id="vehicle"><img src="pad.svg" alt="Wirtualny pad" draggable="false"><span id="leds"><s></s><s></s><s></s><s></s><s></s></span></div>
+    <div id="grid"></div>
+    <svg id="map"></svg>
+   </div>
+   <div class="shade"></div>
+   <div class="osd top"><div class="tag"><em></em><b id="live">SYMULACJA</b></div><div id="meta"></div></div>
+   <div class="osd bottom">
+     <button id="pause" title="Wstrzymaj symulację"><i data-i="pause"></i></button>
+     <button id="lines" title="Siatka"><i data-i="grid"></i></button>
+     <button id="mirror" title="Odbij obraz w poziomie"><i data-i="mirror"></i></button>
+     <button id="rotate" title="Obróć obraz o 180°" aria-label="Obróć obraz o 180°" aria-pressed="false"><i data-i="rotate"></i></button>
+     <button id="expand" title="Powiększ podgląd"><i data-i="expand"></i></button>
+   </div>
+  </div>
+  <div id="parking">
+   <div class="row parkbar">
+    <button id="zone">Granica</button><button id="dock">Dok</button>
+    <button id="home">⌂ HOME</button><button id="auto">Auto · 10 s</button>
+    <button id="repeat" aria-pressed="false" title="Po każdym przesunięciu pad wróci do doku po chwili bezruchu.">Do skutku</button>
+   </div>
+   <div class="row statusbar"><span id="parkstate">Wybierz HOME lub użyj gałki</span><button id="confirmMap" hidden>Potwierdź kadr</button><button id="restartZone" hidden>Od nowa</button><button id="undo" title="Cofnij ostatnią zmianę (Ctrl+Z)" hidden>Cofnij</button><button id="finish" hidden>Zamknij obrys</button><button id="cancel" hidden>Anuluj</button></div>
+  </div>
+ </section>
+ <section class="controls">
+  <div class="row heading">
+   <h2><i data-i="joystick"></i>Sterowanie</h2>
+   <div class="keys" title="W do przodu, A i D skręcają. S cofa. Działają też strzałki."><kbd>W</kbd><kbd>A</kbd><kbd id="reverseKey" hidden>S</kbd><kbd>D</kbd></div>
+  </div>
+  <div class="center">
+   <div id="stick" role="application" aria-label="Gałka kierunku. W górę jazda, na boki skręt, w dół cofanie. Możesz też użyć WASD.">
+    <div class="ticks"></div><div class="ring"></div>
+    <div id="arc"></div>
+    <div class="arrow up"></div><div class="arrow left"></div><div class="arrow right"></div>
+    <div class="socket"></div><div id="knob"><div><span></span></div></div>
+    <span id="motion">POSTÓJ</span>
+   </div>
+  </div>
+  <div class="lower">
+   <div class="hint">Przeciągnij gałkę lub użyj WASD. <b>HOME</b> prowadzi do zielonego doku.</div>
+   <div class="extras"><button aria-pressed="false" id="audioToggle" title="Sygnał przy cofaniu">Dźwięk</button><button aria-pressed="true" id="ledToggle">Kierunkowskazy</button></div>
+   <div class="row speed"><label for="speed">Moc napędu</label><strong><span id="value">100</span><small>%</small></strong></div>
+   <input id="speed" type="range" min="0" max="100" step="1" value="100" title="Limit mocy wibracji">
+   <div class="presets"><button data-speed="30">Wolno</button><button data-speed="65">Normalnie</button><button data-speed="100" class="selected">Szybko</button><button id="fast" title="Szybsza jazda na wprost">Fast</button></div>
+   <div class="row meters">
+    <div><label>Lewy <b id="Lval">0%</b></label><div class="meter"><div id="L"></div></div></div>
+    <div><label>Prawy <b id="Rval">0%</b></label><div class="meter"><div id="R"></div></div></div>
+   </div>
+   <button id="stop"><i data-i="stop"></i>STOP<kbd>Spacja</kbd></button>
+  </div>
+ </section>
+</main>
+<footer><span><i data-i="info"></i>Symulacja działa bez kamery i pada. Wersja na Windows obsługuje DualSense przez Bluetooth.</span></footer>
+<dialog id="dialog">
+ <div class="row"><h2>Jazda próbna</h2><button class="square" id="close" title="Zamknij"><i data-i="close"></i></button></div>
+ <div class="row"><button id="testSignal">Test sygnałów</button><span id="testLights"></span></div>
+ <label class="row">Rytm<select id="pulse"><option value="60">Kierunkowy BT</option><option value="40">Klasyczny · stały</option><option value="41">Klasyczny · krok</option><option value="42">Klasyczny · rozruch</option><option value="99">Próba rytmów</option><option value="20">Naprzemiennie · 4 Hz</option><option value="21">Dłuższy lewy</option><option value="22">Dłuższy prawy</option><option value="23">Naprzemiennie · 8 Hz</option><option value="0">Standard · stały</option><option value="3">Puls · 3 Hz</option><option value="6">Puls · 6 Hz</option><option value="10">Puls · 10 Hz</option></select></label>
+ <label class="row" for="frequency">Częstotliwość <output id="hz"></output></label>
+ <input id="frequency" type="range" min="40" max="120" value="62">
+ <label class="row" for="bias">Korekta toru <output id="balance"></output></label>
+ <input id="bias" type="range" min="-50" max="50" value="0">
+ <label class="row">Koryguj obrót przy jeździe prosto<input id="assist" type="checkbox" checked></label>
+ <label class="row">Automatyczny dobór skrętu<input id="turnHz" type="checkbox" checked></label>
+ <p>Przytrzymaj W, żeby ruszyć, lub S, żeby cofnąć. A i D skręcają. Działają też strzałki. Żółta strzałka na padzie wskazuje przód. Puść, żeby się zatrzymać.</p>
+ <p>HOME parkuje od razu. Auto czeka 10 sekund od ostatniego ruchu, a „Do skutku” około 0,65 s. Spacja lub STOP wyłącza automatykę.</p>
+ <p>Wybierz „Zmień dok”, wskaż cel, a potem kierunek. Możesz też przeciągać punkty granicy. Jeśli przejazd jest zablokowany, podjedź ręcznie lub wybierz „Od początku”.</p>
+ <label class="row"><b>Zamień lewo i prawo</b><input type="checkbox" id="swap"></label>
+ <label class="row"><b>Parkuj tyłem</b><input type="checkbox" id="reverseDock"></label>
+ <label class="row">Pokaż plan trasy<input id="showPlan" type="checkbox" checked></label>
+ <label class="row">Pokaż ślad przejazdu<input id="showTrail" type="checkbox" checked></label>
+ <label class="row">Steruj lewą gałką kontrolera<input id="gamepad" type="checkbox"></label>
+ <p id="controllerState">Po podłączeniu kontrolera naciśnij na nim przycisk.</p>
+ <button id="camSwitch">Włącz kamerę jako tło</button>
+ <label class="row" for="zoom">Zbliżenie kamery <output id="cropZoom"></output></label>
+ <input id="zoom" type="range" min="100" max="220" value="100">
+ <p id="camHint">Obraz pozostaje na Twoim urządzeniu. Wersja WWW symuluje ruch i rytmy. Do śledzenia i napędzania prawdziwego pada potrzebna jest aplikacja na Windows.</p>
+ <div class="row"><button id="defaults">Przywróć ustawienia</button><button id="done">Gotowe</button></div>
+</dialog>
+<dialog id="cinema">
+ <div class="row"><h2>DualSense w ruchu</h2><button class="square" id="exitFilms" aria-label="Zamknij filmy"><i data-i="close"></i></button></div>
+ <div class="filmTabs"><button data-video="omijanie-klawiatury">Obrót i ominięcie klawiatury</button><button data-video="powrot-do-doku">Powrót do doku po odłożeniu pada</button></div>
+ <video id="player" controls playsinline preload="none"></video>
+ <div class="row"><button id="muteFilm">Włącz dźwięk</button><a download id="saveFilm">Pobierz MP4 ↓</a></div>
+</dialog>
+<audio id="beep" preload="auto" src="media/cofanie.wav" loop></audio>
+<script src="parking.js"></script>
+<script src="controls.js"></script>
+<script src="route.js"></script>
+<script src="features.js"></script>
+<script src="simulation.js"></script>
+</body></html>
+

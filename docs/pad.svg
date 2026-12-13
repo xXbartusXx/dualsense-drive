@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+ <defs>
+ <linearGradient id="shell" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#e4e9f1"/><stop offset="1" stop-color="#9ca9bf"/></linearGradient>
+ <radialGradient id="rubber" cx=".35" cy=".2" r=".8"><stop stop-color="#465365"/><stop offset="1" stop-color="#0c1016"/></radialGradient>
+ <g id="grip"><path d="M22 56 Q24 40 34 39 H70 L80 82 L53 99 Q42 106 31 130 C18 151 7 125 13 89Z" fill="url(#shell)" stroke="#d4ddeb" stroke-width="2"/><circle cx="55" cy="90" r="15" fill="#121721"/><circle cx="55" cy="90" r="11" fill="url(#rubber)" stroke="#536073" stroke-width="1.5"/></g>
+ </defs>
+ <path d="M31 37Q37 30 55 35L107 35Q123 30 129 37L125 76L109 103H51L31 72Z" fill="#101620" stroke="#607287" stroke-width="2"/>
+ <use href="#grip"/><use href="#grip" transform="translate(160) scale(-1 1)"/>
+ <path d="M50 40L57 69Q80 82 103 69L110 40Z" fill="#101722" stroke="#339cff" stroke-width="3"/>
+ <path d="M51 37Q80 35 109 37L102 64Q80 70 58 64Z" fill="#f3f6f9"/>
+ <path d="M34 52h7v8h8v7h-8v8h-7v-8h-8v-7h8Z" fill="#687689" stroke="white"/>
+ <g fill="#afb9cc" stroke="#eaf1f8" stroke-width="1"><circle cx="122" cy="52" r="5"/><circle cx="122" cy="74" r="5"/><circle cx="111" cy="63" r="5"/><circle cx="133" cy="63" r="5"/></g>
+ <path d="M73 94h14" stroke="#697587" stroke-width="3" stroke-linecap="round"/>
+</svg>
